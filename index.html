@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>写给天使泪的圣诞信</title>
+<title>一封圣诞来信</title>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#031315">
+<meta name="description" content="轻触火漆，拆开你的圣诞来信。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%2391152b'/%3E%3Cpath fill='%23ffdfa1' d='M32 51C-6 25 22 8 32 22C42 8 70 25 32 51Z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#f6d59a;--ink:#4d3027;--serif: "STKaiti","KaiTi","Kaiti SC","Songti SC","Noto Serif CJK SC",serif}
@@ -58,15 +63,27 @@ article footer{color:#8d3032;text-align:right}
 .blessing{margin-top:.35em;font-size:clamp(13px,1.95vh,18px)}
 #panel{position:relative;margin-bottom:max(3vh,env(safe-area-inset-bottom));display:grid;gap:14px;justify-items:center}
 #panel small{font:12px system-ui,sans-serif;color:#ebf4efbd;letter-spacing:.15em;text-shadow:0 1px 4px #0a151e;transition:opacity .6s}
-#panel nav{display:flex;align-items:center;padding:4px 8px;background:#041c21bf;border:1px solid #e9c48a5c;border-radius:35px;box-shadow:0 6px 18px #0002;backdrop-filter:blur(10px)}
-nav button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px clamp(10px,3.7vw,26px);border-radius:25px;font-size:15px;white-space:nowrap;color:#ffe9be}
+#panel nav{display:flex;align-items:center;padding:4px;background:#041c21e0;border:1px solid #e9c48a5c;border-radius:35px;box-shadow:0 6px 18px #0002;backdrop-filter:blur(10px)}
+nav button{display:flex;align-items:center;justify-content:center;gap:5px;padding:11px clamp(7px,2.1vw,22px);border-radius:25px;font-size:15px;white-space:nowrap;color:#ffe9be}
 nav button:hover,nav button:active{background:#ffeca716}
 nav svg,#read svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 nav i{height:16px;width:1px;background:#ffe3a747}
 #toggle[aria-pressed=true] .pause,#toggle[aria-pressed=false] .play{display:none}
-@media(max-width:360px){nav button{padding:10px 8px;font-size:14px}}
+#musicToggle{color:#ffdf93}
+#musicToggle[aria-pressed=true] .muted,#musicToggle[aria-pressed=false] .waves{display:none}
+@media(max-width:425px){nav button{padding:12px 1.9vw;font-size:14px;gap:4px}nav button svg{width:16px;height:16px}}
+@media(max-width:350px){#lights svg,#again svg{display:none}nav button{padding-inline:1.6vw}}
 @media(max-height:540px){#cover{--w:60dvh}#cover .hint{margin-top:4vh;font-size:12px}#nameplate .title{width:40vh}.blessing{display:none}#panel small{display:none}#panel{margin-bottom:8px}nav button{font-size:13px;padding:6px 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation:none!important}}
+#music{position:fixed;z-index:6;display:flex;flex-direction:row-reverse;align-items:center;gap:6px;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
+#sound{height:42px;width:42px;border-radius:50%;display:grid;place-items:center;background:#041d22e0;color:#ffe2a2;box-shadow:inset 0 0 0 1px #e5c58c88,0 2px 12px #02121555}
+#sound svg{width:21px;height:21px;fill:currentColor}
+#sound[aria-pressed=true]{box-shadow:inset 0 0 0 1px #e8c188,0 0 15px #ffba463d}
+#sound[aria-pressed=true] .off{display:none}
+#level{padding:7px 14px;display:flex;align-items:center;gap:8px;background:#041d22f5;box-shadow:inset 0 0 0 1px #f6d59a60;border-radius:24px;font-size:14px}
+#level[hidden]{display:none}
+#volume{accent-color:#f6d59a;width:94px;height:26px;margin:0}
+@media(max-width:500px){#sound{height:36px;width:36px}#sound svg{width:18px;height:18px}#nameplate .title{max-width:72vw}}
 </style>
 </head>
 <body>
@@ -137,7 +154,7 @@ nav i{height:16px;width:1px;background:#ffe3a747}
 <p>愿你岁岁平安，天天开心。以后的每一个圣诞节，我都想陪你一起过。</p>
 <p>爱你，不止圣诞，更在朝朝暮暮。❤️</p>
 <footer>永远爱你的男朋友</footer>
-<button id="read">收下这份圣诞礼物<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<button id="read">收下这份圣诞礼物<svg viewBox="0 0 24 24"><path d="M3 9H21V13H3ZM5 13V21H19V13M12 9V21M12 9C1 9 6-2 12 9C18-2 23 9 12 9Z"/></svg></button>
 </article></div>
 </section>
 <section id="scene" inert>
@@ -148,11 +165,21 @@ nav i{height:16px;width:1px;background:#ffe3a747}
 <small>上下左右拖动，旋转圣诞树</small>
 <nav>
 <button id="lights"><svg viewBox="0 0 24 24"><path d="M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4"/></svg>换灯</button><i></i>
-<button id="toggle" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="pause" d="M7 5v14m10-14v14" stroke-width="3"/><path class="play" d="M6 4l13 8-13 8Z"/></svg><span>暂停</span></button><i></i>
+<button id="toggle" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="pause" d="M7 5v14m10-14v14" stroke-width="3"/><path class="play" d="M6 4l13 8-13 8Z"/></svg><span>暂停旋转</span></button><i></i>
+<button id="musicToggle" aria-pressed="false" aria-controls="bgm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="muted" d="m16 9 6 6m0-6-6 6"/></svg><span>开启音乐</span></button><i></i>
 <button id="again"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>重读</button>
 </nav></div>
 </section>
 <canvas id="air" aria-hidden="true"></canvas>
+<div id="music">
+<audio id="bgm" src="./christmas-star.mp3" preload="metadata" loop playsinline></audio>
+<button id="sound" aria-label="播放背景音乐" aria-pressed="false" title="播放背景音乐">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M9 4 21 2v14.5a3.6 2.8 -15 1 1-2-2.6V7.1L11 8.5v10a3.6 2.8 -15 1 1-2-2.6Z"/>
+<g class="off" fill="none" stroke-linecap="round"><path d="M3 3 21 21" stroke="#042027" stroke-width="4"/><path d="M3 3 21 21" stroke="currentColor" stroke-width="1.65"/></g>
+</svg></button>
+<label id="level" hidden>音量<input id="volume" type="range" min="0" max="100" value="65"></label>
+</div>
 </main>
 <script>
 'use strict'
@@ -357,13 +384,67 @@ function setView(name){
  if(name==='letter')$('paper').scrollTop=0
  if(name==='scene'){layoutTree();draw(performance.now()/1000)}
 }
+const music=$('bgm'),sound=$('sound'),volume=$('volume'),level=$('level')
+const musicToggle=$('musicToggle')
+let manuallyPaused=false,volumeTimer,lastVolume=Number(volume.value)
+function soundState(){
+ const playing=!music.paused&&!music.ended&&!music.muted&&music.volume>0
+ musicToggle.setAttribute('aria-pressed',String(playing))
+ musicToggle.querySelector('span').textContent=playing?'关闭音乐':'开启音乐'
+ sound.setAttribute('aria-pressed',String(playing))
+ sound.title=playing?'暂停背景音乐':'播放背景音乐'
+ sound.setAttribute('aria-label',sound.title)
+}
+async function playSong(){
+ if(!music.paused)return
+ try{await music.play()}catch{soundState()}
+}
+function resumeSong(){
+ if(!manuallyPaused)playSong()
+}
+function showLevel(){
+ clearTimeout(volumeTimer)
+ level.hidden=false
+ volumeTimer=setTimeout(()=>{if(document.activeElement!==volume)level.hidden=true},3000)
+}
+music.volume=Number(volume.value)/100
+music.addEventListener('play',soundState)
+music.addEventListener('pause',soundState)
+music.addEventListener('error',soundState)
+music.addEventListener('volumechange',soundState)
+function switchMusic(){
+ manuallyPaused=!music.paused&&!music.muted&&music.volume>0
+ if(manuallyPaused){
+  music.pause()
+ }else{
+  if(music.muted||music.volume===0){
+   music.muted=false
+   volume.value=lastVolume
+   music.volume=lastVolume/100
+  }
+  playSong()
+ }
+ soundState()
+}
+sound.onclick=()=>{switchMusic();showLevel()}
+musicToggle.onclick=()=>{level.hidden=true;switchMusic()}
+volume.oninput=()=>{
+ if(Number(volume.value)>0)lastVolume=Number(volume.value)
+ music.volume=Number(volume.value)/100
+ music.muted=volume.value==='0'
+ soundState()
+ showLevel()
+}
+volume.onblur=()=>{level.hidden=true}
+document.addEventListener('pointerdown',e=>{if(!$('music').contains(e.target))level.hidden=true})
 function uncover(){
  if($('cover').classList.contains('opening'))return
+ resumeSong()
  $('cover').classList.add('opening')
  setTimeout(()=>setView('letter'),reduced?0:460)
 }
 $('mail').onclick=$('open').onclick=uncover
-$('read').onclick=()=>setView('scene')
+$('read').onclick=()=>{resumeSong();setView('scene')}
 $('again').onclick=()=>setView('letter')
 function resize(){
  W=sky.clientWidth;H=sky.clientHeight;d=min(2,window.devicePixelRatio||1,2400/max(W,H))
@@ -701,7 +782,7 @@ function draw(t){
 function stopSpin(value){
  auto=!value
  $('toggle').setAttribute('aria-pressed',String(value))
- $('toggle').querySelector('span').textContent=value?'旋转':'暂停'
+ $('toggle').querySelector('span').textContent=value?'恢复旋转':'暂停旋转'
 }
 function turn(dx,dy){
  yAngle+=dx;tilt=clamp(tilt+dy,-1.57,1.57)
