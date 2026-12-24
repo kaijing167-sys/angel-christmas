@@ -1,8 +1,8 @@
-# [https://creative-frangipane-a949a1.netlify.app/](https://creative-frangipane-a949a1.netlify.app/)
+# [https://kaijing167-sys.github.io/angel-christmas/](https://kaijing167-sys.github.io/angel-christmas/)
 
-**[🎄 点击打开圣诞来信](https://creative-frangipane-a949a1.netlify.app/)**
+**[🎄 点这里打开圣诞来信](https://kaijing167-sys.github.io/angel-christmas/)**
 
-临时访问口令为 `My-Drop-Site`。如果出现密码输入框，请输入口令并点击 **Submit**。
+手机和电脑都可以直接浏览，无需登录或输入密码。
 
 ## 写给天使泪的圣诞礼物
 
@@ -12,8 +12,6 @@
 
 - 点击底部的「关闭音乐」即可停止播放。重读信件时会保持安静，点击「开启音乐」可以继续播放。
 - 「暂停旋转」只控制树的转动。还可以切换灯光或重读信件。
-
-> 此链接为 Netlify 临时部署，需要在发布后 60 分钟内认领才能长期保留。认领后，访问口令以站点设置为准。
 
 ## 本地打开
 
